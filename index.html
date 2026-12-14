@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  ШАБЛОН ЭЛЕКТРОННОГО ПРИГЛАШЕНИЯ (Қыз ұзату)                    ║
+  ║  Что менять для нового клиента — по порядку:                     ║
+  ║   1. Заголовок вкладки и превью для WhatsApp — ниже, <title>/og:  ║
+  ║   2. Данные тоя (имя, дата, программа, адрес…) — объект CONFIG   ║
+  ║      в самом НИЗУ файла. Это главное место для правок.           ║
+  ║   3. Фото и картинки — папка img/ (замените файл тем же именем)   ║
+  ║   4. Цвета и шрифты — блок :root в начале <style>                 ║
+  ║   5. Музыка — положите mp3 рядом с index.html, имя в CONFIG.music ║
+  ║   6. Ответы гостей в Google Таблицу — см. файл README.md          ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+<!-- 1. Название вкладки браузера: поменяйте имя невесты -->
+<title>Қыз ұзату шақыруы</title>
+<meta name="claude:search" content="Электронное приглашение на Қыз ұзату на казахском языке: одна вертикальная страница для телефона. Обложка с фото невесты и кнопкой музыки, приветствие, той иелері, дата с календарём, программа вечера с иконками, адрес с кнопкой карты, анкета гостя и таймер до тоя. Нежный акварельный стиль: пудрово-розовый фон, пионы, шёлковые ленты, каллиграфия.">
+<!-- 1. Превью ссылки в WhatsApp/Telegram: заголовок, описание и картинка.
+     og:image лучше указать полным адресом сайта, например
+     https://ВАШ-ЛОГИН.github.io/ИМЯ-РЕПОЗИТОРИЯ/img/cover.jpg -->
+<meta property="og:title" content="Айару · Қыз ұзату">
+<meta property="og:description" content="Сіздерді қызымыздың ұзату тойына шақырамыз! 12 маусым 2027">
+<meta property="og:image" content="img/cover.jpg">
+<meta property="og:type" content="website">
+<!-- цвет верхней панели браузера на телефоне (совпадает с --bg) -->
+<meta name="theme-color" content="#F3E1E3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 4. ШРИФТЫ Google. Чтобы сменить: выберите шрифт на fonts.google.com
+     (обязательно с поддержкой "Cyrillic Extended" — иначе не будет ә ғ қ ң ө ұ ү һ і),
+     скопируйте его ссылку сюда вместо этой и впишите имя в --caps / --body ниже. -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/kelin-script.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Каллиграфический шрифт для имён и заголовков лежит в папке fonts/.
+   Kelin Script = Great Vibes (лицензия OFL, файл fonts/OFL.txt) + дорисованные
+   казахские буквы ә ғ қ ң ө ұ ү һ. Не удаляйте папку fonts/. */
+@font-face{font-family:'Kelin Script';src:url(fonts/kelin-script.woff2) format('woff2');font-display:swap}
+/* 4. ЦВЕТА И ШРИФТЫ ВСЕГО ПРИГЛАШЕНИЯ — меняйте здесь, остальное подхватится само */
+:root{color-scheme:light;
+  --bg:#F3E1E3;     /* фон вокруг приглашения (виден на компьютере) */
+  --paper:#fffafa;  /* фон самой страницы */
+  --ink:#5a3a42;    /* основной цвет текста */
+  --soft:#8c6670;   /* второстепенный текст, подписи */
+  --acc:#B5657A;    /* акцент: заголовки, кнопки, сердечко, блок таймера */
+  --line:#e2bcc5;   /* тонкие рамки и линии */
+  --blush:#f8ecee;
+  --script:'Kelin Script',cursive;                 /* каллиграфия: имена и заголовки разделов */
+  --caps:'Cormorant Garamond',Georgia,serif;       /* тонкие заглавные: «ҚЫЗ ҰЗАТУ», время */
+  --body:'Cormorant Garamond',Georgia,serif;       /* обычный текст */
+  --serif:'Cormorant Garamond',Georgia,serif}
+/* ---- ниже — вёрстка и анимации, для обычных правок трогать не нужно ---- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+main{max-width:480px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(181,101,122,.18);padding-bottom:env(safe-area-inset-bottom)}
+h2{font:400 clamp(40px,12vw,52px)/1.15 var(--script);color:var(--acc);margin:0 0 18px;text-align:center}
+.caps{font:300 clamp(30px,9vw,40px)/1.05 var(--caps);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);transform:scaleY(1.12)}
+p{margin:0 0 12px}
+section{position:relative;padding:56px 28px;text-align:center}
+
+/* cover */
+.cover{padding:0;min-height:100svh;display:flex;flex-direction:column}
+.cover .photo{position:relative;height:72svh;min-height:420px}
+.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cover .photo::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to bottom,rgba(255,250,250,0),var(--paper))}
+.cover .title{position:relative;margin-top:-90px;z-index:2;padding:0 24px 28px;text-align:center}
+.name{font:400 clamp(64px,20vw,92px)/1 var(--script);color:var(--acc);margin:-6px 0 0 14%}
+.sub{margin:0 0 0 -6%}
+.cover .date-line{font:300 16px var(--caps);letter-spacing:.3em;color:var(--soft);margin-top:14px}
+.play{position:absolute;right:22px;top:-34px;width:56px;height:56px;border-radius:50%;border:1px solid var(--acc);background:rgba(255,250,250,.85);color:var(--acc);display:grid;place-items:center;cursor:pointer;z-index:3;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.play::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid var(--line)}
+.play svg{width:20px;height:20px}
+.play.on{animation:pulse 2.4s ease-in-out infinite}
+.hint{margin-top:auto;padding-bottom:22px;font-size:15px;color:var(--soft);text-align:center}
+.hint span{display:block;width:1px;height:34px;margin:8px auto 0;background:var(--acc);transform-origin:top;animation:drip 2s ease-in-out infinite}
+
+/* frames */
+.frame{position:relative;padding:44px 22px;border:1px solid var(--line);border-radius:160px 160px 14px 14px;background:rgba(255,255,255,.6)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:154px 154px 10px 10px;pointer-events:none;opacity:.6}
+.lead{font:300 21px/1.3 var(--caps);text-transform:uppercase;letter-spacing:.03em;color:var(--ink);margin-bottom:10px}
+.bride-inline{font:400 58px/1.1 var(--script);color:var(--acc);margin:10px 0}
+.hosts{font:400 44px/1.2 var(--script);color:var(--acc);margin-top:6px}
+.small{font-size:16px;color:var(--soft)}
+
+/* decor */
+.peony{position:absolute;width:150px;pointer-events:none;opacity:.9;z-index:0}
+.peony.l{left:-58px;top:-40px;transform:rotate(-18deg)}
+.peony.r{right:-62px;bottom:-30px;transform:rotate(22deg) scaleX(-1)}
+section>*:not(.peony){position:relative;z-index:1}
+.silk{width:118%;margin:-6px -9%;pointer-events:none;animation:sway 7s ease-in-out infinite;transform-origin:50% 50%}
+.silk.flip{animation-delay:-3.5s;transform:scaleX(-1)}
+.silk.flip{animation-name:swayf}
+
+/* date + calendar */
+.bigdate{font:italic 400 30px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.cal{max-width:320px;margin:24px auto 0;border-top:1px solid var(--line);padding-top:14px}
+.cal .m{font:400 16px var(--caps);letter-spacing:.2em;color:var(--acc);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;font-size:17px}
+.grid b{font-weight:500;font-size:14px;color:var(--soft);padding-bottom:6px}
+.grid span{height:38px;display:grid;place-items:center;position:relative}
+.grid .on{color:#fff;font-weight:600}
+.grid .on svg{position:absolute;inset:-2px;margin:auto;width:42px;height:42px;z-index:-1;animation:beat 1.6s ease-in-out infinite}
+.grid .on{z-index:0}
+.day{font-size:17px;color:var(--soft);margin-top:4px}
+
+/* program */
+.prog{display:grid;gap:30px;margin-top:8px}
+.prog li{list-style:none}
+.prog img{height:96px;width:auto;margin:0 auto 10px}
+.prog time{display:block;font:300 34px/1 var(--caps);letter-spacing:.04em;color:var(--acc)}
+.prog p{margin:6px 0 0;font-size:19px}
+.prog .sep{width:1px;height:26px;background:var(--line);margin:0 auto}
+ul{padding:0;margin:0}
+
+/* buttons, form */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 30px;border-radius:30px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:500 17px var(--body);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(181,101,122,.3)}
+.btn:focus-visible,input:focus-visible,.play:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--acc)}
+.addr{font:italic 400 24px/1.35 var(--serif);margin-bottom:20px}
+form{text-align:left;max-width:340px;margin:20px auto 0}
+input[type=text]{width:100%;height:48px;border:1px solid var(--line);border-radius:30px;padding:0 20px;font:500 17px var(--body);color:var(--ink);background:#fff}
+input[type=text]::placeholder{color:#b9979f}
+fieldset{border:0;padding:0;margin:18px 0}
+legend{font-size:16px;color:var(--soft);margin-bottom:8px}
+label.opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:18px}
+label.opt input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid var(--acc);border-radius:50%;margin:0;flex:none;display:grid;place-items:center}
+label.opt input::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .2s}
+label.opt input:checked::after{transform:scale(1)}
+form .btn{width:100%;margin-top:6px}
+.err{color:#a2435c;font-size:13px;min-height:18px;margin-top:8px}
+.thanks{display:none;padding:28px 10px}
+.thanks.show{display:block;animation:up .8s ease both}
+.thanks .t{font:400 48px/1.2 var(--script);color:var(--acc)}
+
+/* countdown */
+.count{background:var(--acc);color:#fff;padding:44px 20px 48px}
+.count h2{color:#fff;font-size:48px}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:340px;margin:0 auto}
+.timer div{position:relative}
+.timer div+div::before{content:":";position:absolute;left:-4px;top:2px;font-size:30px;opacity:.7}
+.timer b{display:block;font:300 42px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.timer small{font-size:14px;opacity:.9}
+.closing{font:400 40px/1.25 var(--script);color:var(--acc);padding:40px 24px 30px;text-align:center;margin:0}
+.demo{font-size:14px;text-align:center;padding:0 20px 26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cover .photo img{animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) both}
+.cover .title>*{animation:up 1.4s ease both}
+.cover .title>*:nth-child(2){animation-delay:.25s}.cover .title>*:nth-child(3){animation-delay:.45s}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.08);opacity:.4}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:translateX(0) rotate(-1.2deg) scaleY(1)}50%{transform:translateX(-10px) rotate(1.2deg) scaleY(1.06)}}
+@keyframes swayf{0%,100%{transform:scaleX(-1) translateX(0) rotate(-1.2deg)}50%{transform:scaleX(-1) translateX(-10px) rotate(1.2deg) scaleY(1.06)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(181,101,122,.35)}50%{box-shadow:0 0 0 10px rgba(181,101,122,0)}}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--
+  Тексты, отмеченные data-k="…", подставляются автоматически из CONFIG внизу файла —
+  в HTML их менять не нужно. Постоянные фразы (приветствие, подписи) можно править прямо тут.
+-->
+<main>
+  <!-- ===== БЛОК 1. ОБЛОЖКА: фото = img/cover.jpg (вертикальное, ~900×1350) ===== -->
+  <section class="cover">
+    <div class="photo"><img src="img/cover.jpg" alt="Қалыңдық" fetchpriority="high"></div>
+    <div class="title">
+      <button class="play" id="play" type="button" aria-label="Әуенді қосу" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" id="ico"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <p class="sub caps">Қыз ұзату</p> <!-- для другого тоя: «Үйлену тойы», «Беташар»… -->
+      <h1 class="name" data-k="bride">Айару</h1>
+      <p class="date-line" data-k="dateShort">12.06.2027</p>
+    </div>
+    <div class="hint">төмен жылжытыңыз<span></span></div>
+  </section>
+
+  <!-- ===== БЛОК 2. ПРИГЛАШЕНИЕ И ТОЙ ИЕЛЕРІ. Пионы = img/peony.webp (PNG/WebP с прозрачным фоном) ===== -->
+  <section>
+    <img class="peony l" src="img/peony.webp" alt="" loading="lazy">
+    <div class="frame rv">
+      <p class="lead">Құрметті қонақтар!</p>
+      <p>Сіздерді аяулы</p>
+      <p class="bride-inline" data-k="bride">Айару</p>
+      <p>қызымыздың ұзату тойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
+      <p class="small" style="margin-top:22px">Той иелері</p>
+      <p class="hosts" data-k="hosts">Ерлан – Жанар</p>
+    </div>
+    <img class="peony r" src="img/peony.webp" alt="" loading="lazy">
+  </section>
+
+  <!-- шёлковая лента-разделитель = img/silk.webp (прозрачный фон) -->
+  <img class="silk rv" src="img/silk.webp" alt="" loading="lazy">
+
+  <!-- ===== БЛОК 3. ДАТА И КАЛЕНДАРЬ — строятся сами из CONFIG.date ===== -->
+  <section>
+    <h2 class="rv">Той салтанаты</h2>
+    <p class="bigdate rv" data-k="dateLong">12 маусым 2027 жыл</p>
+    <p class="day rv" id="weekday"></p>
+    <div class="cal rv">
+      <div class="m" id="month"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== БЛОК 4. ПРОГРАММА — пункты и иконки задаются в CONFIG.program ===== -->
+  <section style="padding-top:20px">
+    <img class="peony l" src="img/peony.webp" alt="" loading="lazy" style="top:40%">
+    <h2 class="rv">Той бағдарламасы</h2>
+    <ul class="prog" id="prog"></ul>
+  </section>
+
+  <img class="silk flip rv" src="img/silk.webp" alt="" loading="lazy">
+
+  <!-- ===== БЛОК 5. АДРЕС — текст и ссылка на карту в CONFIG.address / CONFIG.mapUrl ===== -->
+  <section>
+    <h2 class="rv">Мекен-жайымыз</h2>
+    <p class="addr rv" id="addr"></p>
+    <a class="btn rv" id="map" href="#" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Картаға өту</a>
+  </section>
+
+  <!-- ===== БЛОК 6. АНКЕТА ГОСТЯ. Варианты ответа можно менять в трёх строках label ниже ===== -->
+  <section style="padding-top:10px">
+    <img class="peony r" src="img/peony.webp" alt="" loading="lazy" style="bottom:-60px">
+    <h2 class="rv">Тойға қатысуыңыз</h2>
+    <p class="rv small" id="rsvpNote"></p>
+    <form id="rsvp" class="rv" novalidate>
+      <input type="text" id="guest" name="name" placeholder="Аты-жөніңіз" autocomplete="name" aria-label="Аты-жөніңіз">
+      <fieldset>
+        <legend>Жауабыңызды белгілеңіз</legend>
+        <label class="opt"><input type="radio" name="ans" value="Иә, келемін"> Иә, келемін</label>
+        <label class="opt"><input type="radio" name="ans" value="Жұбайыммен келемін"> Жұбайыммен келемін</label>
+        <label class="opt"><input type="radio" name="ans" value="Өкінішке орай, келе алмаймын"> Өкінішке орай, келе алмаймын</label>
+      </fieldset>
+      <button class="btn" type="submit">Жауапты жіберу</button>
+      <div class="err" id="err" aria-live="polite"></div>
+    </form>
+    <div class="thanks" id="thanks" aria-live="polite">
+      <p class="t">Рахмет!</p>
+      <p id="thanksText">Жауабыңыз қабылданды.</p>
+    </div>
+  </section>
+
+  <p class="closing rv">Қуанышымызға ортақ болыңыздар!</p>
+
+  <!-- ===== БЛОК 7. ТАЙМЕР «ТОЙҒА ДЕЙІН» — считает до CONFIG.date ===== -->
+  <section class="count">
+    <h2 class="rv">Тойға дейін</h2>
+    <div class="timer rv" id="timer">
+      <div><b id="d">00</b><small>күн</small></div>
+      <div><b id="h">00</b><small>сағат</small></div>
+      <div><b id="mi">00</b><small>минут</small></div>
+      <div><b id="s">00</b><small>секунд</small></div>
+    </div>
+  </section>
+  <!-- строка-пометка «образец»: убирается через CONFIG.demo = false -->
+  <p class="demo" id="demo" style="margin:0;padding-top:16px;background:var(--acc);color:#fff">Үлгі деректер: есімдер, күн және мекен-жай ауыстырылады</p>
+</main>
+
+<script>
+{
+/* ╔════════════════════════════════════════════════════════════╗
+   ║  2. ДАННЫЕ ПРИГЛАШЕНИЯ — для нового клиента меняйте ТОЛЬКО ║
+   ║  текст внутри кавычек '…'. Кавычки и запятые не удаляйте.  ║
+   ╚════════════════════════════════════════════════════════════╝ */
+const CONFIG = {
+  bride: 'Айару',                         // имя невесты (обложка и приглашение)
+  hosts: 'Ерлан – Жанар',                 // той иелері — родители
+  // дата и время начала: ГГГГ-ММ-ДД, затем T и время ЧЧ:ММ:00.
+  // +05:00 — часовой пояс Казахстана, его не меняйте.
+  // От этой строки сами строятся: дата прописью, день недели, календарь и таймер.
+  date: '2027-06-12T17:00:00+05:00',
+  // программа вечера: время, подпись и иконка (файл в папке img/).
+  // Чтобы добавить пункт — скопируйте строку { … }, с запятой в конце. Чтобы убрать — удалите строку.
+  program: [
+    { time: '17:00', text: 'Қонақтардың жиналуы', icon: 'img/arch.webp' },
+    { time: '17:30', text: 'Фуршет',              icon: 'img/cloche.webp' },
+    { time: '18:00', text: 'Тойдың басталуы',     icon: 'img/bride.webp' }
+  ],
+  // адрес: каждая строка в своих кавычках — так он делится на строки на странице
+  address: ['Астана қаласы,', 'Тұран даңғылы, 50', '«Аққу» мейрамханасы'],
+  mapUrl: 'https://2gis.kz/astana',               // ссылка на место в 2GIS или Google Maps (кнопка «Картаға өту»)
+  rsvpBy: '20 мамырға',                           // срок ответа, уже с окончанием: «20 мамырға», «5 шілдеге»
+  formEndpoint: '',                               // адрес скрипта Google Таблицы для ответов гостей (см. README.md); пусто = ответы никуда не уходят
+  music: '',                                      // имя mp3-файла рядом с index.html, напр. 'music.mp3'; пусто = встроенная мелодия
+  demo: true                                      // true = внизу видна пометка «Үлгі деректер»; для клиента ставьте false
+};
+/* ===== ниже — программный код, для обычных правок трогать не нужно ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+const DAYS = ['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'];
+const target = new Date(CONFIG.date);
+// date parts in Kazakhstan time, read straight from the string
+const [Y, M, D] = CONFIG.date.slice(0, 10).split('-').map(Number);
+const wd = new Date(Date.UTC(Y, M - 1, D)).getUTCDay();
+
+document.querySelectorAll('[data-k=bride]').forEach(e => e.textContent = CONFIG.bride);
+document.querySelector('[data-k=hosts]').textContent = CONFIG.hosts;
+document.querySelector('[data-k=dateShort]').textContent = `${String(D).padStart(2,'0')}.${String(M).padStart(2,'0')}.${Y}`;
+document.querySelector('[data-k=dateLong]').textContent = `${D} ${MONTHS[M-1]} ${Y} жыл`;
+$('weekday').textContent = `${DAYS[wd]}, сағат ${CONFIG.program[0]?.time || CONFIG.date.slice(11,16)}`;
+$('month').textContent = MONTHS[M-1].toUpperCase();
+
+const heart = '<svg viewBox="0 0 24 24"><path fill="#B5657A" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.7 1.3 5.3 3.2 1.6-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const first = (new Date(Date.UTC(Y, M - 1, 1)).getUTCDay() + 6) % 7;
+const total = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+$('grid').innerHTML = ['Дс','Сс','Ср','Бс','Жм','Сн','Жс'].map(d => `<b>${d}</b>`).join('')
+  + '<span></span>'.repeat(first)
+  + Array.from({length: total}, (_, i) => i + 1 === D ? `<span class="on">${heart}${i+1}</span>` : `<span>${i+1}</span>`).join('');
+
+$('prog').innerHTML = CONFIG.program.map((p, i) =>
+  `${i ? '<li class="sep rv" aria-hidden="true"></li>' : ''}<li class="rv"><img src="${esc(p.icon)}" alt="" loading="lazy"><time>${esc(p.time)}</time><p>${esc(p.text)}</p></li>`).join('');
+$('addr').innerHTML = CONFIG.address.map(esc).join('<br>');
+$('map').href = CONFIG.mapUrl;
+$('rsvpNote').textContent = `Тойға қатысуыңызды ${CONFIG.rsvpBy} дейін растауыңызды сұраймыз`;
+if (!CONFIG.demo) $('demo').remove();
+
+/* countdown */
+const pad = n => String(n).padStart(2, '0');
+const tick = () => {
+  let t = Math.max(0, target - Date.now()) / 1000;
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = pad(Math.floor(t % 86400 / 3600));
+  $('mi').textContent = pad(Math.floor(t % 3600 / 60));
+  $('s').textContent = pad(Math.floor(t % 60));
+};
+tick(); setInterval(tick, 1000);
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* RSVP */
+$('rsvp').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const name = $('guest').value.trim();
+  const ans = document.querySelector('input[name=ans]:checked');
+  if (!name) { $('err').textContent = 'Аты-жөніңізді жазыңыз'; $('guest').focus(); return; }
+  if (!ans) { $('err').textContent = 'Жауап нұсқасын таңдаңыз'; return; }
+  $('err').textContent = '';
+  if (CONFIG.formEndpoint) {
+    try {
+      await fetch(CONFIG.formEndpoint, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({name, answer: ans.value, time: new Date().toLocaleString('kk-KZ')})});
+    } catch (e) { $('err').textContent = 'Жіберу мүмкін болмады, қайталап көріңіз'; return; }
+    $('thanksText').textContent = `${name}, жауабыңыз қабылданды.`;
+  } else {
+    $('thanksText').textContent = `${name}, рахмет! (Үлгі нұсқа: жауаптар әлі кестеге қосылмаған.)`;
+  }
+  $('rsvp').style.display = 'none';
+  $('thanks').classList.add('show');
+});
+
+/* music: an mp3 if given, otherwise a soft music-box melody made in the browser */
+const btn = $('play'), ico = $('ico');
+const PLAY = '<path d="M8 5.5v13l11-6.5z"/>', PAUSE = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
+let audio = null, ctx = null, timerId = null, on = false;
+const melody = [ // [note, beats]
+  [72,1],[76,1],[79,1],[84,2],[79,1],[77,1],[76,1],[74,2],[71,1],
+  [69,1],[72,1],[76,1],[81,2],[79,1],[77,1],[76,1],[74,3],
+  [65,1],[69,1],[72,1],[77,2],[76,1],[74,1],[72,1],[71,2],[74,1],
+  [67,1],[71,1],[74,1],[79,2],[77,1],[76,1],[74,1],[72,3]];
+const bass = [48,45,41,43];
+let step = 0, next = 0;
+const BEAT = .42;
+function note(midi, t, len, vol) {
+  const f = 440 * 2 ** ((midi - 69) / 12);
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f * 2;
+  const g2 = ctx.createGain(); g2.gain.value = .12;
+  o.connect(g); o2.connect(g2).connect(g); g.connect(out);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01);
+  g.gain.exponentialRampToValueAtTime(.0008, t + len + 1.4);
+  o.start(t); o2.start(t); o.stop(t + len + 1.5); o2.stop(t + len + 1.5);
+}
+let out;
+function schedule() {
+  while (next < ctx.currentTime + .6) {
+    const [n, b] = melody[step % melody.length];
+    note(n, next, b * BEAT, .16);
+    const bar = Math.floor(step / 9) % 4;
+    if (step % 9 === 0) note(bass[bar], next, 3 * BEAT, .1);
+    next += b * BEAT; step++;
+  }
+}
+function startSynth() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    out = ctx.createGain(); out.gain.value = .9;
+    const dl = ctx.createDelay(), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+    dl.delayTime.value = BEAT * 1.5; fb.gain.value = .28; lp.type = 'lowpass'; lp.frequency.value = 2600;
+    out.connect(ctx.destination); out.connect(dl); dl.connect(lp).connect(fb).connect(dl); lp.connect(ctx.destination);
+  }
+  ctx.resume(); next = ctx.currentTime + .1;
+  timerId = setInterval(schedule, 100); schedule();
+}
+function stopSynth() { clearInterval(timerId); ctx && ctx.suspend(); }
+btn.addEventListener('click', async () => {
+  on = !on;
+  try {
+    if (CONFIG.music) {
+      audio ||= Object.assign(new Audio(CONFIG.music), {loop: true});
+      on ? await audio.play() : audio.pause();
+    } else { on ? startSynth() : stopSynth(); }
+  } catch (e) { on = false; }
+  ico.innerHTML = on ? PAUSE : PLAY;
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-pressed', on);
+  btn.setAttribute('aria-label', on ? 'Әуенді тоқтату' : 'Әуенді қосу');
+});
+}
+</script>
+</body>
+</html>
