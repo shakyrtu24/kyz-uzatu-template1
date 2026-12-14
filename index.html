@@ -4,43 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--
-  ╔══════════════════════════════════════════════════════════════════╗
-  ║  ШАБЛОН ЭЛЕКТРОННОГО ПРИГЛАШЕНИЯ (Қыз ұзату)                    ║
-  ║  Что менять для нового клиента — по порядку:                     ║
-  ║   1. Заголовок вкладки и превью для WhatsApp — ниже, <title>/og:  ║
-  ║   2. Данные тоя (имя, дата, программа, адрес…) — объект CONFIG   ║
-  ║      в самом НИЗУ файла. Это главное место для правок.           ║
-  ║   3. Фото и картинки — папка img/ (замените файл тем же именем)   ║
-  ║   4. Цвета и шрифты — блок :root в начале <style>                 ║
-  ║   5. Музыка — положите mp3 рядом с index.html, имя в CONFIG.music ║
-  ║   6. Ответы гостей в Google Таблицу — см. файл README.md          ║
-  ╚══════════════════════════════════════════════════════════════════╝
 -->
-<!-- 1. Название вкладки браузера: поменяйте имя невесты -->
+
 <title>Қыз ұзату шақыруы</title>
 <meta name="claude:search" content="Электронное приглашение на Қыз ұзату на казахском языке: одна вертикальная страница для телефона. Обложка с фото невесты и кнопкой музыки, приветствие, той иелері, дата с календарём, программа вечера с иконками, адрес с кнопкой карты, анкета гостя и таймер до тоя. Нежный акварельный стиль: пудрово-розовый фон, пионы, шёлковые ленты, каллиграфия.">
-<!-- 1. Превью ссылки в WhatsApp/Telegram: заголовок, описание и картинка.
-     og:image лучше указать полным адресом сайта, например
-     https://ВАШ-ЛОГИН.github.io/ИМЯ-РЕПОЗИТОРИЯ/img/cover.jpg -->
+
 <meta property="og:title" content="Айару · Қыз ұзату">
 <meta property="og:description" content="Сіздерді қызымыздың ұзату тойына шақырамыз! 12 маусым 2027">
 <meta property="og:image" content="img/cover.jpg">
 <meta property="og:type" content="website">
-<!-- цвет верхней панели браузера на телефоне (совпадает с --bg) -->
+
 <meta name="theme-color" content="#F3E1E3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 4. ШРИФТЫ Google. Чтобы сменить: выберите шрифт на fonts.google.com
-     (обязательно с поддержкой "Cyrillic Extended" — иначе не будет ә ғ қ ң ө ұ ү һ і),
-     скопируйте его ссылку сюда вместо этой и впишите имя в --caps / --body ниже. -->
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/kelin-script.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Каллиграфический шрифт для имён и заголовков лежит в папке fonts/.
-   Kelin Script = Great Vibes (лицензия OFL, файл fonts/OFL.txt) + дорисованные
-   казахские буквы ә ғ қ ң ө ұ ү һ. Не удаляйте папку fonts/. */
+
 @font-face{font-family:'Kelin Script';src:url(fonts/kelin-script.woff2) format('woff2');font-display:swap}
-/* 4. ЦВЕТА И ШРИФТЫ ВСЕГО ПРИГЛАШЕНИЯ — меняйте здесь, остальное подхватится само */
+
 :root{color-scheme:light;
   --bg:#F3E1E3;     /* фон вокруг приглашения (виден на компьютере) */
   --paper:#fffafa;  /* фон самой страницы */
@@ -168,12 +151,9 @@ form .btn{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
-<!--
-  Тексты, отмеченные data-k="…", подставляются автоматически из CONFIG внизу файла —
-  в HTML их менять не нужно. Постоянные фразы (приветствие, подписи) можно править прямо тут.
--->
+
 <main>
-  <!-- ===== БЛОК 1. ОБЛОЖКА: фото = img/cover.jpg (вертикальное, ~900×1350) ===== -->
+ 
   <section class="cover">
     <div class="photo"><img src="img/cover.jpg" alt="Қалыңдық" fetchpriority="high"></div>
     <div class="title">
@@ -187,7 +167,7 @@ form .btn{width:100%;margin-top:6px}
     <div class="hint">төмен жылжытыңыз<span></span></div>
   </section>
 
-  <!-- ===== БЛОК 2. ПРИГЛАШЕНИЕ И ТОЙ ИЕЛЕРІ. Пионы = img/peony.webp (PNG/WebP с прозрачным фоном) ===== -->
+ 
   <section>
     <img class="peony l" src="img/peony.webp" alt="" loading="lazy">
     <div class="frame rv">
@@ -201,10 +181,10 @@ form .btn{width:100%;margin-top:6px}
     <img class="peony r" src="img/peony.webp" alt="" loading="lazy">
   </section>
 
-  <!-- шёлковая лента-разделитель = img/silk.webp (прозрачный фон) -->
+ 
   <img class="silk rv" src="img/silk.webp" alt="" loading="lazy">
 
-  <!-- ===== БЛОК 3. ДАТА И КАЛЕНДАРЬ — строятся сами из CONFIG.date ===== -->
+ 
   <section>
     <h2 class="rv">Той салтанаты</h2>
     <p class="bigdate rv" data-k="dateLong">12 маусым 2027 жыл</p>
@@ -215,7 +195,7 @@ form .btn{width:100%;margin-top:6px}
     </div>
   </section>
 
-  <!-- ===== БЛОК 4. ПРОГРАММА — пункты и иконки задаются в CONFIG.program ===== -->
+
   <section style="padding-top:20px">
     <img class="peony l" src="img/peony.webp" alt="" loading="lazy" style="top:40%">
     <h2 class="rv">Той бағдарламасы</h2>
@@ -224,7 +204,7 @@ form .btn{width:100%;margin-top:6px}
 
   <img class="silk flip rv" src="img/silk.webp" alt="" loading="lazy">
 
-  <!-- ===== БЛОК 5. АДРЕС — текст и ссылка на карту в CONFIG.address / CONFIG.mapUrl ===== -->
+
   <section>
     <h2 class="rv">Мекен-жайымыз</h2>
     <p class="addr rv" id="addr"></p>
@@ -233,7 +213,7 @@ form .btn{width:100%;margin-top:6px}
       Картаға өту</a>
   </section>
 
-  <!-- ===== БЛОК 6. АНКЕТА ГОСТЯ. Варианты ответа можно менять в трёх строках label ниже ===== -->
+
   <section style="padding-top:10px">
     <img class="peony r" src="img/peony.webp" alt="" loading="lazy" style="bottom:-60px">
     <h2 class="rv">Тойға қатысуыңыз</h2>
@@ -257,7 +237,7 @@ form .btn{width:100%;margin-top:6px}
 
   <p class="closing rv">Қуанышымызға ортақ болыңыздар!</p>
 
-  <!-- ===== БЛОК 7. ТАЙМЕР «ТОЙҒА ДЕЙІН» — считает до CONFIG.date ===== -->
+ 
   <section class="count">
     <h2 class="rv">Тойға дейін</h2>
     <div class="timer rv" id="timer">
@@ -267,31 +247,26 @@ form .btn{width:100%;margin-top:6px}
       <div><b id="s">00</b><small>секунд</small></div>
     </div>
   </section>
-  <!-- строка-пометка «образец»: убирается через CONFIG.demo = false -->
+
   <p class="demo" id="demo" style="margin:0;padding-top:16px;background:var(--acc);color:#fff">Үлгі деректер: есімдер, күн және мекен-жай ауыстырылады</p>
 </main>
 
 <script>
 {
-/* ╔════════════════════════════════════════════════════════════╗
-   ║  2. ДАННЫЕ ПРИГЛАШЕНИЯ — для нового клиента меняйте ТОЛЬКО ║
-   ║  текст внутри кавычек '…'. Кавычки и запятые не удаляйте.  ║
-   ╚════════════════════════════════════════════════════════════╝ */
+
 const CONFIG = {
   bride: 'Айару',                         // имя невесты (обложка и приглашение)
   hosts: 'Ерлан – Жанар',                 // той иелері — родители
-  // дата и время начала: ГГГГ-ММ-ДД, затем T и время ЧЧ:ММ:00.
-  // +05:00 — часовой пояс Казахстана, его не меняйте.
-  // От этой строки сами строятся: дата прописью, день недели, календарь и таймер.
+ 
+  
   date: '2027-06-12T17:00:00+05:00',
-  // программа вечера: время, подпись и иконка (файл в папке img/).
-  // Чтобы добавить пункт — скопируйте строку { … }, с запятой в конце. Чтобы убрать — удалите строку.
+  
   program: [
     { time: '17:00', text: 'Қонақтардың жиналуы', icon: 'img/arch.webp' },
     { time: '17:30', text: 'Фуршет',              icon: 'img/cloche.webp' },
     { time: '18:00', text: 'Тойдың басталуы',     icon: 'img/bride.webp' }
   ],
-  // адрес: каждая строка в своих кавычках — так он делится на строки на странице
+  
   address: ['Астана қаласы,', 'Тұран даңғылы, 50', '«Аққу» мейрамханасы'],
   mapUrl: 'https://2gis.kz/astana',               // ссылка на место в 2GIS или Google Maps (кнопка «Картаға өту»)
   rsvpBy: '20 мамырға',                           // срок ответа, уже с окончанием: «20 мамырға», «5 шілдеге»
@@ -299,7 +274,7 @@ const CONFIG = {
   music: '',                                      // имя mp3-файла рядом с index.html, напр. 'music.mp3'; пусто = встроенная мелодия
   demo: true                                      // true = внизу видна пометка «Үлгі деректер»; для клиента ставьте false
 };
-/* ===== ниже — программный код, для обычных правок трогать не нужно ===== */
+
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -331,7 +306,7 @@ $('map').href = CONFIG.mapUrl;
 $('rsvpNote').textContent = `Тойға қатысуыңызды ${CONFIG.rsvpBy} дейін растауыңызды сұраймыз`;
 if (!CONFIG.demo) $('demo').remove();
 
-/* countdown */
+
 const pad = n => String(n).padStart(2, '0');
 const tick = () => {
   let t = Math.max(0, target - Date.now()) / 1000;
